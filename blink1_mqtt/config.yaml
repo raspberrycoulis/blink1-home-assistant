@@ -1,0 +1,53 @@
+name: "Blink(1) MQTT"
+description: "Control a ThingM Blink(1) USB RGB notification light over MQTT"
+version: "0.1.0"
+slug: "blink1_mqtt"
+url: "https://github.com/raspberrycoulis/blink1-home-assistant"
+arch:
+  - aarch64
+  - armv7
+  - armhf
+  - amd64
+startup: services
+boot: auto
+init: false
+stage: experimental
+
+# Blink(1) is USB HID, so map raw USB into the add-on.
+# Home Assistant supports `usb: true`, which maps /dev/bus/usb with plug-and-play support.
+usb: true
+udev: true
+
+options:
+  mqtt_host: "core-mosquitto"
+  mqtt_port: 1883
+  mqtt_username: ""
+  mqtt_password: ""
+  device_name: "Blink(1)"
+  unique_id: "blink1_mqtt"
+  command_topic: "blink1/set"
+  state_topic: "blink1/state"
+  availability_topic: "blink1/availability"
+  discovery_prefix: "homeassistant"
+  default_red: 255
+  default_green: 255
+  default_blue: 255
+  default_brightness: 255
+  restore_state: true
+
+schema:
+  mqtt_host: str
+  mqtt_port: int
+  mqtt_username: str?
+  mqtt_password: password?
+  device_name: str
+  unique_id: str
+  command_topic: str
+  state_topic: str
+  availability_topic: str
+  discovery_prefix: str
+  default_red: int(0,255)
+  default_green: int(0,255)
+  default_blue: int(0,255)
+  default_brightness: int(0,255)
+  restore_state: bool
