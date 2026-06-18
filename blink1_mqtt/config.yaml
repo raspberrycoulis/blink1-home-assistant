@@ -1,6 +1,6 @@
 name: "Blink(1) MQTT"
 description: "Control a ThingM Blink(1) USB RGB notification light over MQTT"
-version: "0.1.0"
+version: "0.2.0"
 slug: "blink1_mqtt"
 url: "https://github.com/raspberrycoulis/blink1-home-assistant"
 arch:
